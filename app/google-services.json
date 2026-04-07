@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "76331937481",
+    "project_id": "hospital-management-syst-706f1",
+    "storage_bucket": "hospital-management-syst-706f1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:76331937481:android:7200db287590b6c811a718",
+        "android_client_info": {
+          "package_name": "com.example.hospitalmanagementsystemmorn"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCw2--dAQc58XfshTyTNRlexMVOduzMMhE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
