@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -33,24 +34,39 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.filled.ExitToApp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.IconButton
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import com.example.hospitalmanagementsystemmorn.data.AuthViewModel
+import com.example.hospitalmanagementsystemmorn.navigation.ROUTE_LOGIN
+import com.google.firebase.auth.FirebaseAuth
+
+
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DashboardScreen() {
-    val selectedItem = remember { mutableStateOf(0) }
+fun DashboardScreen(navController: NavController) {
+    val selectedItem = remember { mutableStateOf(0)
+       }
+    val context = LocalContext.current
+    val authViewModel = AuthViewModel()
+    val auth = FirebaseAuth.getInstance()
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("EduAfya Hospital") },
                 actions = {
-                    Button(onClick = {},colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.Red,
-                        contentColor = Color.White
-                    )) {
-                        Text("Logout")
+                    IconButton(
+                        onClick = {
+                            authViewModel.logout(navController, context)
+                        }
+                    ) {
+                        Icon(Icons.Default.ExitToApp, contentDescription = "Logout")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -252,5 +268,5 @@ fun DashboardScreen() {
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun DashboardScreenPreview() {
-    DashboardScreen()
+    DashboardScreen(rememberNavController())
 }

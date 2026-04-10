@@ -4,59 +4,59 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.hospitalmanagementsystemmorn.R
+import com.example.hospitalmanagementsystemmorn.data.AuthViewModel
 import com.example.hospitalmanagementsystemmorn.navigation.ROUTE_LOGIN
 
 @Composable
-fun RegisterScreen(navController: NavController){
+fun RegisterScreen(
+    navController: NavController,
+    authViewModel: AuthViewModel = viewModel()
+) {
     var username by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
-    Box(modifier = Modifier.fillMaxSize()){
+    var phoneNumber by remember { mutableStateOf("") }
+
+    val context = LocalContext.current
+
+    Box(modifier = Modifier.fillMaxSize()) {
         Image(
             painter = painterResource(id = R.drawable.pic),
             contentDescription = "Background",
             modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop,)
+            contentScale = ContentScale.Crop
+        )
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -64,12 +64,12 @@ fun RegisterScreen(navController: NavController){
         )
 
         Column(
-            modifier = Modifier.fillMaxSize()
-                .padding(horizontal = 16.dp)
-            ,
-
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center) {
+            verticalArrangement = Arrangement.Center
+        ) {
             Image(
                 painter = painterResource(id = R.drawable.logo),
                 contentDescription = "Logo",
@@ -77,35 +77,52 @@ fun RegisterScreen(navController: NavController){
                     .size(140.dp)
                     .clip(CircleShape)
                     .border(2.dp, Color.Gray, CircleShape)
-                    .shadow(4.dp,CircleShape)
+                    .shadow(4.dp, CircleShape)
             )
-            Text(text = "Register Here",
-                fontSize =32.sp,
+
+            Text(
+                text = "Register Here",
+                fontSize = 32.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.Red,
                 modifier = Modifier.padding(10.dp)
             )
-            OutlinedTextField(value = username,
-                onValueChange = {username=it},
-                label = {
-                    Text(text = "Enter Username",
-                    )
-                  },colors = OutlinedTextFieldDefaults.colors(
+
+            OutlinedTextField(
+                value = username,
+                onValueChange = { username = it },
+                label = { Text("Enter Username") },
+                placeholder = { Text("Please Enter Username", color = Color.White) },
+                colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = Color.White,
                     unfocusedTextColor = Color.White,
                     cursorColor = Color.Red,
                     focusedBorderColor = Color.Red,
                     unfocusedBorderColor = Color.Gray
                 ),
-                placeholder = {Text(text = "Please Enter Username",color = Color.White  )
-               },
-                leadingIcon = { Icon(Icons.Default.Person,contentDescription = null) },
+                leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) }
             )
+
+            OutlinedTextField(
+                value = phoneNumber,
+                onValueChange = { phoneNumber = it },
+                label = { Text("Enter Phone Number") },
+                placeholder = { Text("Please Enter your phone number", color = Color.White) },
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White,
+                    cursorColor = Color.Red,
+                    focusedBorderColor = Color.Red,
+                    unfocusedBorderColor = Color.Gray
+                ),
+                leadingIcon = { Icon(Icons.Default.Phone, contentDescription = null) }
+            )
+
             OutlinedTextField(
                 value = email,
-                onValueChange = {email=it},
-                label = { Text(text = "Enter Email",
-                    ) },
+                onValueChange = { email = it },
+                label = { Text("Enter Email") },
+                placeholder = { Text("Please Enter Email", color = Color.White) },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = Color.White,
                     unfocusedTextColor = Color.White,
@@ -113,57 +130,70 @@ fun RegisterScreen(navController: NavController){
                     focusedBorderColor = Color.Red,
                     unfocusedBorderColor = Color.Gray
                 ),
-                placeholder = {Text(text = "Please Enter Email",color = Color.White)},
-                leadingIcon = {Icon(Icons.Default.Email,contentDescription = null)}
+                leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) }
             )
-            OutlinedTextField(
-                value=password,
-                onValueChange = {password=it},
-                label = { Text(text = "Enter Password",
-                 )
-                        },
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = Color.White,
-                    unfocusedTextColor = Color.White,
-                    cursorColor = Color.Red,
-                    focusedBorderColor = Color.Red,
-                    unfocusedBorderColor = Color.Gray
-                ),
-                placeholder = {
-                    Text(text = "Please Enter Password",
-                        color = Color.White)},
-                leadingIcon = {Icon(Icons.Default.Lock,contentDescription = null)}
-            )
-            OutlinedTextField(
-                value=confirmPassword,
-                onValueChange = {confirmPassword=it},
-                label = { Text(text = "Confirm Password",
-                   )},
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = Color.White,
 
+            OutlinedTextField(
+                value = password,
+                onValueChange = { password = it },
+                label = { Text("Enter Password") },
+                placeholder = { Text("Please Enter Password", color = Color.White) },
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = Color.White,
                     unfocusedTextColor = Color.White,
                     cursorColor = Color.Red,
                     focusedBorderColor = Color.Red,
                     unfocusedBorderColor = Color.Gray
                 ),
-                placeholder = {Text(text = "Please Confirm Password",color = Color.White)},
-                leadingIcon = {Icon(Icons.Default.Check,contentDescription = null)}
+                leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) }
             )
-            Button(onClick = {}) {
-                Text(text = "Register")
+
+            OutlinedTextField(
+                value = confirmPassword,
+                onValueChange = { confirmPassword = it },
+                label = { Text("Confirm Password") },
+                placeholder = { Text("Please Confirm Password", color = Color.White) },
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White,
+                    cursorColor = Color.Red,
+                    focusedBorderColor = Color.Red,
+                    unfocusedBorderColor = Color.Gray
+                ),
+                leadingIcon = { Icon(Icons.Default.Check, contentDescription = null) }
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Button(onClick = {
+                authViewModel.signup(
+                    username = username,
+                    email = email,
+                    phoneNumber = phoneNumber,
+                    password = password,
+                    confirmPassword = confirmPassword,
+                    navController = navController,
+                    context = context
+                )
+            }) {
+                Text("Register")
             }
-            Row() {
+
+            Row {
                 Text(text = "Already Registered?", color = Color.Cyan)
                 Spacer(modifier = Modifier.width(5.dp))
-                Text(text="Login Here",
+                Text(
+                    text = "Login Here",
                     color = Color.Green,
                     modifier = Modifier.clickable {
                         navController.navigate(ROUTE_LOGIN)
-                    }) }
+                    }
+                )
+            }
         }
     }
 }
+
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun RegisterScreenPreview() {

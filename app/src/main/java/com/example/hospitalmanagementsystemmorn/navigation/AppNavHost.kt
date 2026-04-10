@@ -5,6 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.hospitalmanagementsystemmorn.ui.theme.screens.dashboard.DashboardScreen
 import com.example.hospitalmanagementsystemmorn.ui.theme.screens.register.RegisterScreen
 import com.example.hospitalmanagementsystemmorn.ui.theme.screens.login.LoginScreen
 
@@ -18,11 +19,15 @@ fun AppNavHost(
         startDestination = startDestination
     ) {
         composable(ROUTE_LOGIN) {
-            LoginScreen(navController)
+            LoginScreen(navController = navController)
         }
 
         composable(ROUTE_REGISTER) {
-            RegisterScreen(navController)
+            RegisterScreen(navController = navController)
+        }
+
+        composable(ROUTE_DASHBOARD) {
+            DashboardScreen(navController = navController)
         }
     }
 }

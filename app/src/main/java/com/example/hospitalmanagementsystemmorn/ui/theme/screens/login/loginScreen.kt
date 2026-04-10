@@ -1,4 +1,6 @@
 package com.example.hospitalmanagementsystemmorn.ui.theme.screens.login
+
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -6,8 +8,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -16,41 +18,44 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.example.hospitalmanagementsystemmorn.R
+import com.example.hospitalmanagementsystemmorn.data.AuthViewModel
 import com.example.hospitalmanagementsystemmorn.navigation.ROUTE_REGISTER
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 @Composable
-fun LoginScreen(navController: NavHostController) {
-    var username by remember { mutableStateOf("") }
+fun LoginScreen(
+    navController: NavHostController,
+    authViewModel: AuthViewModel = viewModel()
+) {
+    var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    val context = LocalContext.current
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-    ) {
-
+    Box(modifier = Modifier.fillMaxSize()) {
         Image(
             painter = painterResource(id = R.drawable.pic),
             contentDescription = "Background",
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop
         )
-
-
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(Color.Black.copy(alpha = 0.7f))
         )
-
 
         Column(
             modifier = Modifier
@@ -66,8 +71,9 @@ fun LoginScreen(navController: NavHostController) {
                     .size(140.dp)
                     .clip(CircleShape)
                     .border(2.dp, Color.Gray, CircleShape)
-                    .shadow(4.dp,CircleShape)
+                    .shadow(4.dp, CircleShape)
             )
+
             Text(
                 text = "Login",
                 color = Color.Red,
@@ -76,13 +82,12 @@ fun LoginScreen(navController: NavHostController) {
                 modifier = Modifier.padding(bottom = 24.dp)
             )
 
-
             OutlinedTextField(
-                value = username,
-                onValueChange = { username = it },
-                label = { Text("Username", color = Color.White) },
-                placeholder = { Text("Enter Username", color = Color.White.copy(alpha = 0.6f)) },
-                leadingIcon = { Icon(Icons.Default.Person, contentDescription = null, tint = Color.White) },
+                value = email,
+                onValueChange = { email = it },
+                label = { Text("Email", color = Color.White) },
+                placeholder = { Text("Enter email", color = Color.White.copy(alpha = 0.6f)) },
+                leadingIcon = { Icon(Icons.Default.Email, contentDescription = null, tint = Color.White) },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = Color.White,
                     unfocusedTextColor = Color.White,
@@ -94,7 +99,6 @@ fun LoginScreen(navController: NavHostController) {
             )
 
             Spacer(modifier = Modifier.height(12.dp))
-
 
             OutlinedTextField(
                 value = password,
@@ -115,9 +119,21 @@ fun LoginScreen(navController: NavHostController) {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-
             Button(
-                onClick = { },
+                onClick = {
+                    if (email.isBlank() || password.isBlank()) {
+                        Toast.makeText(context, "Email and password required", Toast.LENGTH_SHORT).show()
+                        return@Button
+                    }
+                    CoroutineScope(Dispatchers.Main).launch {
+                        authViewModel.login(
+                            email = email,
+                            password = password,
+                            navController = navController,
+                            context = context
+                        )
+                    }
+                },
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Login", color = Color.White)
