@@ -58,7 +58,10 @@ dependencies {
 
     implementation("com.google.firebase:firebase-auth-ktx")
     implementation("com.google.firebase:firebase-database-ktx")
-
+    implementation(libs.androidx.material3)
+    implementation(libs.androidx.ui.graphics)
+    implementation("io.coil-kt:coil-compose:2.0.0")
+    implementation(libs.androidx.compose.foundation.layout)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
